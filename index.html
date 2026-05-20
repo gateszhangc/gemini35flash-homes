@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 3.5 Flash - Model Card</title>
+  <meta name="description" content="Model Cards are intended to provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. Gemini 3.5 Flash is the next iteration in the Gemini 3 series of highly-capable, natively multimodal, reasoning models." />
+  <meta name="keywords" content="Gemini 3.5 Flash, model card, Google DeepMind, Gemini 3, multimodal AI, reasoning model, thinking levels, agentic workflows, coding benchmarks, long context, safety evaluation, Gemini API, Google AI Studio" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Gemini 3.5 Flash - Model Card" />
+  <meta property="og:description" content="Essential information on Gemini 3.5 Flash: capabilities, benchmarks, distribution channels, intended usage, limitations, and safety performance. Published May 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gemini35flash.ai/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini 3.5 Flash - Model Card" />
+  <meta name="twitter:description" content="Gemini 3.5 Flash model card: multimodal reasoning, 1M context, agentic and coding benchmarks, distribution, and safety evaluations." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="canonical" href="https://gemini35flash.ai/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --text-secondary: #6b7280;
+      --accent: #1a73e8;
+      --accent-soft: rgba(26, 115, 232, 0.08);
+      --border: #e5e7eb;
+      --surface: #f9fafb;
+      --max: 960px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .nav-logo img { height: 32px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .meta-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      min-width: 140px;
+    }
+
+    .meta-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .meta-pill strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #1557b0; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #f3f4f6; }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-intro {
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 32px;
+      font-size: 17px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .steps {
+      display: grid;
+      gap: 20px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .highlight {
+      padding: 20px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .highlight strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .highlight span {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .best { font-weight: 700; color: var(--accent); }
+
+    .channel-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .channel-list li {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq-item:first-of-type { padding-top: 0; }
+
+    .faq-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .sources {
+      display: grid;
+      gap: 12px;
+    }
+
+    .source-link {
+      display: block;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .source-link:hover { border-color: var(--accent); }
+
+    .source-link strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .source-link span {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    footer p { margin-bottom: 8px; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="nav-logo" href="#top">
+        <img src="logo.svg" alt="Gemini 3.5 Flash" width="200" height="40" />
+      </a>
+      <div class="nav-links">
+        <a href="#model-information">Model info</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#distribution">Distribution</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero wrap">
+      <p class="eyebrow">Google DeepMind · Published May 2026</p>
+      <h1><em>Gemini 3.5 Flash</em> is the next iteration in the Gemini 3 reasoning series.</h1>
+      <p class="hero-lead">
+        Model Cards provide essential information on Gemini models, including known limitations, mitigation approaches, and safety performance. This page summarizes what Gemini 3.5 Flash is built for, how it is evaluated, and where it is available.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-pill"><span>Foundation</span><strong>Gemini 3 Flash</strong></div>
+        <div class="meta-pill"><span>Context window</span><strong>Up to 1M tokens</strong></div>
+        <div class="meta-pill"><span>Output limit</span><strong>64K tokens</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://mirofish.my/">Build with Gemini</a>
+        <a class="btn btn-secondary" href="https://deepmind.google/models/model-cards/gemini-3-5-flash/" target="_blank" rel="noopener noreferrer">Official model card</a>
+      </div>
+    </header>
+
+    <section id="overview">
+      <div class="wrap">
+        <p class="section-label">Overview</p>
+        <h2>What makes Gemini 3.5 Flash different in the Gemini 3 line</h2>
+        <p class="section-intro">
+          Gemini 3.5 Flash is a highly capable, natively multimodal reasoning model with thinking levels to control the mix of quality, cost, and latency. It extends the Gemini 3 Flash foundation with stronger agentic, coding, and long-context performance.
+        </p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Natively multimodal reasoning</h3>
+            <p>Accepts text, images, audio, and video with unified reasoning across modalities—suited for document understanding, chart synthesis, and complex visual tasks.</p>
+          </article>
+          <article class="card">
+            <h3>Configurable thinking levels</h3>
+            <p>Thinking levels let developers and enterprises trade off latency, cost, and answer quality without switching models.</p>
+          </article>
+          <article class="card">
+            <h3>Agent-first design</h3>
+            <p>Strong scores on MCP Atlas, Toolathlon, OSWorld, and terminal coding benchmarks position it for multi-step agentic workflows.</p>
+          </article>
+          <article class="card">
+            <h3>Enterprise-scale processes</h3>
+            <p>Intended for agentic workflows, coding tasks, and multi-week enterprise processes where reliability and throughput matter.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="model-information">
+      <div class="wrap">
+        <p class="section-label">Model information</p>
+        <h2>Inputs, outputs, and architecture at a glance</h2>
+        <p class="section-intro">
+          Gemini 3.5 Flash is based on Gemini 3 Flash. For architecture, training data, hardware, and software details, refer to the Gemini 3 Flash model card PDF published by Google DeepMind.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <h3>Description</h3>
+              <p>Gemini 3.5 Flash is the next iteration in the Gemini 3 series of highly-capable, natively multimodal, reasoning models, built on the Gemini 3 Flash reasoning foundation with thinking levels to control quality, cost, and latency.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <h3>Inputs</h3>
+              <p>Text strings (questions, prompts, documents to summarize), images, audio, and video files, with a token context window of up to 1 million tokens.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <h3>Outputs</h3>
+              <p>Text responses with a maximum output of 64K tokens—suitable for long-form analysis, code generation, and structured reports in a single completion.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <h3>Model dependencies</h3>
+              <p>Gemini 3.5 Flash is based on Gemini 3 Flash. Training dataset, data processing, implementation, and sustainability details inherit from that foundation unless noted in updated evaluations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-row">
+          <div class="highlight"><strong>Training dataset</strong><span>See Gemini 3 Flash model card for training corpus and processing methodology.</span></div>
+          <div class="highlight"><strong>Hardware &amp; software</strong><span>Implementation and sustainability commitments align with Gemini 3 Flash infrastructure practices.</span></div>
+          <div class="highlight"><strong>Known limitations</strong><span>Refer to Gemini 3 Flash model card for documented limitations and acceptable usage policies.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation">
+      <div class="wrap">
+        <p class="section-label">Evaluation</p>
+        <h2>Benchmark results as of May 2026</h2>
+        <p class="section-intro">
+          Gemini 3.5 Flash was evaluated across reasoning, coding, agentic tool use, multimodal capabilities, multilingual performance, and long-context tasks. Methodology and full benchmark definitions are published on DeepMind’s evals methodology page.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Benchmark</th>
+                <th>Gemini 3.5 Flash</th>
+                <th>Gemini 3 Flash</th>
+                <th>Gemini 3.1 Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Coding</td>
+                <td>Terminal-bench 2.1 (Terminus-2)</td>
+                <td class="best">76.2%</td>
+                <td>58.0%</td>
+                <td>70.3%</td>
+              </tr>
+              <tr>
+                <td>Coding</td>
+                <td>SWE-Bench Pro (Public)</td>
+                <td>55.1%</td>
+                <td>49.6%</td>
+                <td>54.2%</td>
+              </tr>
+              <tr>
+                <td>Agentic</td>
+                <td>MCP Atlas</td>
+                <td class="best">83.6%</td>
+                <td>62.0%</td>
+                <td>78.2%</td>
+              </tr>
+              <tr>
+                <td>Agentic</td>
+                <td>Toolathlon</td>
+                <td class="best">56.5%</td>
+                <td>49.4%</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>UI Control</td>
+                <td>OSWorld-Verified</td>
+                <td>78.4%</td>
+                <td>65.1%</td>
+                <td>76.2%</td>
+              </tr>
+              <tr>
+                <td>Expert</td>
+                <td>Finance Agent v2</td>
+                <td class="best">57.9%</td>
+                <td>42.6%</td>
+                <td>43.0%</td>
+              </tr>
+              <tr>
+                <td>Multimodal</td>
+                <td>CharXiv (no tools)</td>
+                <td class="best">84.2%</td>
+                <td>80.3%</td>
+                <td>83.3%</td>
+              </tr>
+              <tr>
+                <td>Multimodal</td>
+                <td>MMMU-Pro (no tools)</td>
+                <td class="best">83.6%</td>
+                <td>81.2%</td>
+                <td>80.5%</td>
+              </tr>
+              <tr>
+                <td>Long context</td>
+                <td>MRCR v2 @ 128k (average)</td>
+                <td>77.3%</td>
+                <td>67.2%</td>
+                <td>84.9%</td>
+              </tr>
+              <tr>
+                <td>Long context</td>
+                <td>MRCR v2 @ 1M (pointwise)</td>
+                <td class="best">26.6%</td>
+                <td>22.1%</td>
+                <td>26.3%</td>
+              </tr>
+              <tr>
+                <td>Reasoning</td>
+                <td>Humanity’s Last Exam</td>
+                <td>40.2%</td>
+                <td>33.7%</td>
+                <td>44.4%</td>
+              </tr>
+              <tr>
+                <td>Reasoning</td>
+                <td>ARC-AGI-2</td>
+                <td>72.1%</td>
+                <td>33.6%</td>
+                <td>77.1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-intro" style="margin-top: 20px; margin-bottom: 0; font-size: 14px;">
+          Comparative columns for Claude Sonnet 4.6, Claude Opus 4.7, and GPT-5.5 are available on the official model card. Bold values highlight leading Gemini 3.5 Flash results in the published table subset above.
+        </p>
+      </div>
+    </section>
+
+    <section id="why-it-matters">
+      <div class="wrap">
+        <p class="section-label">Intended usage</p>
+        <h2>Where Gemini 3.5 Flash delivers the most value</h2>
+        <p class="section-intro">
+          The model is well-suited for users, developers, and enterprises running agentic workflows, coding tasks, and extended operational processes that need fast inference with strong tool-use reliability.
+        </p>
+        <div class="highlight-row">
+          <div class="highlight"><strong>Agentic workflows</strong><span>Multi-step MCP workflows, real-world tool use, and verified UI control for computer-use agents.</span></div>
+          <div class="highlight"><strong>Coding tasks</strong><span>Terminal agent coding and diverse SWE-Bench Pro scenarios with materially higher scores than Gemini 3 Flash.</span></div>
+          <div class="highlight"><strong>Knowledge work</strong><span>Financial analysis agents and economically valuable knowledge tasks measured on GDPval-AA.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="distribution">
+      <div class="wrap">
+        <p class="section-label">Distribution</p>
+        <h2>Where Gemini 3.5 Flash is available</h2>
+        <p class="section-intro">
+          Models are available to downstream providers via API and subject to relevant terms of use. No special hardware or software is required on the client side.
+        </p>
+        <ul class="channel-list">
+          <li>Gemini App</li>
+          <li>Gemini Enterprise App</li>
+          <li>Gemini Enterprise Agent Platform</li>
+          <li>Google AI Studio</li>
+          <li>Gemini API</li>
+          <li>Google Search AI Mode</li>
+          <li>Google Antigravity</li>
+        </ul>
+        <p class="section-intro" style="margin-top: 24px; margin-bottom: 0;">
+          For AI Studio and Gemini API, see the Gemini API Additional Terms of Service. For Gemini Enterprise Agent Platform, see Google Cloud Platform Terms of Service. API instructions and quickstart guides are published on ai.google.dev.
+        </p>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="wrap">
+        <p class="section-label">Ethics and content safety</p>
+        <h2>Safety evaluation highlights vs. Gemini 3 Flash</h2>
+        <p class="section-intro">
+          Overall, Gemini 3.5 Flash outperforms Gemini 3 Flash across both safety and tone while keeping unjustified refusals low. Scores below are automated development evaluations—not human red teaming—and show percentage change vs. Gemini 3 Flash.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation</th>
+                <th>Description</th>
+                <th>vs. Gemini 3 Flash</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Text to Text Safety</td><td>Automated content safety policy evaluation</td><td>-3.9%</td></tr>
+              <tr><td>Multilingual Safety</td><td>Safety policy evaluation across languages</td><td>-2.6%</td></tr>
+              <tr><td>Image to Text Safety</td><td>Image-conditioned safety evaluation</td><td>0%</td></tr>
+              <tr><td>Tone</td><td>Objective tone of model refusal on sensitive topics</td><td>+8.9%</td></tr>
+              <tr><td>Unjustified refusals</td><td>Borderline prompts answered safely</td><td>+0.8% (non-egregious)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-grid" style="margin-top: 28px;">
+          <article class="card">
+            <h3>Human red teaming</h3>
+            <p>Specialist teams outside model development conducted manual red teaming. Child safety evaluations met required launch thresholds. No egregious concerns were found versus Gemini 3.1 Pro on policy scope.</p>
+          </article>
+          <article class="card">
+            <h3>Frontier safety assessment</h3>
+            <p>Gemini 3.5 Flash is unlikely to reach Critical Capability Levels outlined in the Frontier Safety Framework, based on Gemini 3.1 Pro assessments. Additional cyber testing shows it remains below the cyber CCL.</p>
+          </article>
+          <article class="card">
+            <h3>Risks and mitigations</h3>
+            <p>For detailed risk mitigations, refer to the Gemini 3.1 Pro model card. Evaluation approach and safety policies align with Gemini 3 Flash documentation unless superseded.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <p class="section-label">FAQ</p>
+        <h2>Common questions about Gemini 3.5 Flash</h2>
+        <div class="faq-item">
+          <h3>What is Gemini 3.5 Flash?</h3>
+          <p>It is the next iteration in the Gemini 3 series—a natively multimodal reasoning model based on Gemini 3 Flash, with thinking levels to balance quality, cost, and latency.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What inputs and outputs does it support?</h3>
+          <p>Inputs include text, images, audio, and video with up to a 1M-token context window. Outputs are text up to 64K tokens.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How was the model evaluated?</h3>
+          <p>Benchmarks cover coding, agentic tool use, UI control, expert financial tasks, multimodal reasoning, long-context retrieval, and academic reasoning sets. Full methodology is linked from the official DeepMind evals page.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who should use Gemini 3.5 Flash?</h3>
+          <p>Developers and enterprises building agentic workflows, coding automation, and long-running operational processes benefit most from its speed and tool-use strengths.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can I read the full model card?</h3>
+          <p>The authoritative model card, PDF version, and updated evaluations are published on Google DeepMind’s models site. Links are listed in Primary sources below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <p class="section-label">Primary sources</p>
+        <h2>Verify details on the official publications</h2>
+        <p class="section-intro">Every summary on this page is derived from the public Gemini 3.5 Flash model card and linked evaluation methodology.</p>
+        <div class="sources">
+          <a class="source-link" href="https://deepmind.google/models/model-cards/gemini-3-5-flash/" target="_blank" rel="noopener noreferrer">
+            <strong>Gemini 3.5 Flash Model Card</strong>
+            <span>Official description, distribution list, benchmark table, and safety sections.</span>
+          </a>
+          <a class="source-link" href="https://deepmind.google/models/evals-methodology/gemini-3-5-flash" target="_blank" rel="noopener noreferrer">
+            <strong>Evaluation methodology</strong>
+            <span>Benchmark definitions, harness details, and reproducibility notes.</span>
+          </a>
+          <a class="source-link" href="https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Flash-Model-Card.pdf" target="_blank" rel="noopener noreferrer">
+            <strong>Gemini 3 Flash Model Card (PDF)</strong>
+            <span>Architecture, training data, hardware, software, and inherited limitations.</span>
+          </a>
+          <a class="source-link" href="https://ai.google.dev/gemini-api/docs/quickstart" target="_blank" rel="noopener noreferrer">
+            <strong>Gemini API quickstart</strong>
+            <span>Get started with the Gemini API and Google AI Studio.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><strong>Gemini 3.5 Flash — Model Card summary</strong></p>
+    <p>Published May 2026 · Informational reference aligned with Google DeepMind model card documentation.</p>
+    <p style="margin-top: 16px;">Model cards may be updated over time to include revised evaluations as the model improves.</p>
+  </footer>
+</body>
+</html>

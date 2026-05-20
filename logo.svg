@@ -1,0 +1,6 @@
+<svg width="280" height="64" viewBox="0 0 280 64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="8" width="48" height="48" rx="12" fill="#1a73e8"/>
+  <path d="M24 18 L28 28 L38 28 L30 34 L33 46 L24 40 L15 46 L18 34 L10 28 L20 28 Z" fill="#ffffff"/>
+  <text x="60" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#111827">Gemini 3.5</text>
+  <text x="188" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="500" fill="#4285f4" letter-spacing="0.5">Flash</text>
+</svg>
